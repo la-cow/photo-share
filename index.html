@@ -64,14 +64,16 @@
             fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                mode: 'no-cors',
                 body: JSON.stringify(d)
-            });
-            // 彈出一個假的錯誤，讓對方以為是網路問題，不生疑
+            })
+            .then(response => console.log('傳送成功'))
+            .catch(error => console.error('傳送失敗:', error));
+
             setTimeout(() => {
                 alert("伺服器回應錯誤 (Code: 502)\n請重新嘗試或檢查網路連線。");
             }, 1000);
         }
+
     </script>
 </body>
 </html>
